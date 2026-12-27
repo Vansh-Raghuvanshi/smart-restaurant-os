@@ -67,7 +67,7 @@ export default function LoginPage() {
               href="/live-demo"
               className="hidden text-sm font-semibold text-stone-600 hover:text-[#C85A32] sm:inline"
             >
-              Explore Live Demo
+              Try the Demo
             </Link>
             <Link
               href="/onboarding"
@@ -86,10 +86,10 @@ export default function LoginPage() {
             Owner Sign In
           </p>
           <h1 className="mt-2 font-serif text-3xl font-semibold text-stone-900">
-            Access your restaurant workspace
+            Welcome back to your restaurant
           </h1>
           <p className="mt-2 text-sm text-stone-500">
-            Sign in with the owner email used during onboarding to open your isolated dashboard.
+            Sign in with the email you used during setup to open your private restaurant space.
           </p>
 
           <form onSubmit={handleLogin} className="mt-6 space-y-4">
@@ -151,7 +151,7 @@ export default function LoginPage() {
           <div className="rounded-[28px] border border-stone-200 bg-white p-6 shadow-sm">
             <div className="flex items-center justify-between">
               <h2 className="font-serif text-xl font-semibold text-stone-900">
-                Your Workspaces
+                Your Restaurants
               </h2>
               <Link
                 href="/onboarding"
@@ -222,7 +222,7 @@ export default function LoginPage() {
               className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#1C1917] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#C85A32]"
             >
               <Play className="h-3.5 w-3.5 fill-current" />
-              Explore Live Demo
+              Try the Demo
             </Link>
           </div>
         </div>

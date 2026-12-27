@@ -17,34 +17,34 @@ import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
-  { href: "/live-demo", label: "Demo Hub", icon: QrCode, match: (p: string) => p.startsWith("/live-demo") },
+  { href: "/live-demo", label: "Demo", icon: QrCode, match: (p: string) => p.startsWith("/live-demo") },
   {
     href: "/guest/T4",
-    label: "Guest App",
+    label: "Guest Menu",
     icon: Smartphone,
     match: (p: string) => p.startsWith("/guest"),
   },
   {
     href: "/staff",
-    label: "Staff Floor",
+    label: "Team & Floor",
     icon: Tablet,
     match: (p: string) => p.startsWith("/staff"),
   },
   {
     href: "/kds",
-    label: "Kitchen KDS",
+    label: "Kitchen Screen",
     icon: ChefHat,
     match: (p: string) => p.startsWith("/kds"),
   },
   {
     href: "/manager",
-    label: "Manager",
+    label: "Owner View",
     icon: LayoutDashboard,
     match: (p: string) => p.startsWith("/manager"),
   },
   {
     href: "/demo",
-    label: "Live Sync",
+    label: "Side-by-Side",
     icon: Layers,
     match: (p: string) => p.startsWith("/demo"),
   },

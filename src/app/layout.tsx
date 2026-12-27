@@ -24,9 +24,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "HEARTOS — Multi-Tenant Smart Restaurant Operating System",
+  title: "HEARTOS — Everything Your Restaurant Needs. All in One Place.",
   description:
-    "Your entire restaurant in one intelligent operating system. Connected QR ordering, kitchen display, staff floor management, payments, loyalty, and executive analytics for restaurants, hotels, and cafés.",
+    "From guest ordering to kitchen service, bring your entire restaurant together with HEARTOS.",
 };
 
 // Runs before first paint to prevent flashing the wrong theme on reload
@@ -59,7 +59,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-full bg-[#FAF9F6] text-[#1C1917] font-sans">
+      <body className="min-h-full bg-[#F5F1E9] text-[#24211E] font-sans">
         <ThemeProvider>
           <RestaurantProvider>
             {children}

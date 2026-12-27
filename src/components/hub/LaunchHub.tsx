@@ -106,11 +106,11 @@ export function LaunchHub() {
       {/* Explicit Demo Tenant Banner */}
       <div className="border-b border-amber-200 bg-amber-50/90 px-4 py-2.5 text-center text-xs font-medium text-amber-950">
         <span className="mr-2 inline-flex items-center rounded-full bg-amber-200/80 px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase">
-          Live Sample Restaurant
+          Sample Restaurant
         </span>
-        You are exploring <strong>Kesar &amp; Ember</strong>, a sample demo workspace powered by HEARTOS.{" "}
+        You are exploring <strong>Kesar &amp; Ember</strong>, a demo restaurant running on HEARTOS.{" "}
         <Link href="/onboarding" className="font-bold text-[#A94724] underline underline-offset-2 hover:text-[#1C1917]">
-          Create your own restaurant workspace →
+          Set up your own restaurant →
         </Link>
       </div>
 
@@ -133,7 +133,7 @@ export function LaunchHub() {
             </h1>
 
             <p className="mt-4 max-w-xl text-base leading-relaxed text-stone-600 sm:text-lg">
-              Experience the full lifecycle of <strong className="font-semibold text-stone-900">Kesar &amp; Ember</strong> across four connected interfaces. Place an order on the Guest QR app, approve it on the Staff tablet, cook it on the KDS, and watch Manager analytics update live—even across separate browser tabs.
+              See how <strong className="font-semibold text-stone-900">Kesar &amp; Ember</strong> runs on HEARTOS. Place an order on the Guest Menu, confirm it on the Team &amp; Floor screen, prepare it on the Kitchen Screen, and watch your sales update right away.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -278,7 +278,7 @@ export function LaunchHub() {
             </h2>
           </div>
           <p className="text-xs text-stone-500">
-            Tip: Open Guest, Staff &amp; KDS in separate tabs to watch instant BroadcastChannel sync.
+            Open Guest, Floor &amp; Kitchen in separate tabs—everything stays updated together.
           </p>
         </div>
 

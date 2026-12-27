@@ -296,10 +296,10 @@ export function OnboardingWizard() {
                   Step 1 of 7 · Account
                 </p>
                 <h1 className="mt-1.5 font-serif text-3xl font-semibold text-stone-900">
-                  Create your HEARTOS owner account
+                  Create your HEARTOS account
                 </h1>
                 <p className="mt-1.5 text-sm text-stone-500">
-                  Every restaurant gets an isolated workspace under your login.
+                  Every restaurant gets its own private space, menu, and sales view.
                 </p>
               </div>
 
@@ -852,7 +852,7 @@ export function OnboardingWizard() {
                 </div>
                 <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF9F6] border border-stone-200 px-3 py-1.5 text-xs font-semibold text-stone-700">
                   <QrCode className="h-4 w-4" style={{ color: accentColor }} />
-                  Isolated slug: <span className="font-mono font-bold">{slug}</span>
+                  Web address: <span className="font-mono font-bold">{slug}</span>
                 </div>
               </div>
 
@@ -916,7 +916,7 @@ export function OnboardingWizard() {
                 style={{ backgroundColor: accentColor }}
               >
                 <Sparkles className="h-4 w-4" />
-                Launch Restaurant Dashboard
+                Open My Restaurant
                 <ArrowRight className="h-4 w-4" />
               </button>
             )}
