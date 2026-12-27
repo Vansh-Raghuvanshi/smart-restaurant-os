@@ -554,7 +554,7 @@ export function BillCheckoutView({
 
         {method === "UPI" && (
           <div className="mt-3 flex items-center gap-3 rounded-2xl border border-stone-200 bg-[#FAF9F6] p-3">
-            <div className="shrink-0 rounded-xl bg-white p-1.5 border border-stone-200">
+            <div className="qr-plate shrink-0 rounded-xl bg-white p-1.5 border border-stone-200">
               <QRCodeSVG
                 value={`upi://pay?pa=kesarember@hdfcbank&pn=KesarEmber&am=${grandTotal}&cu=INR`}
                 size={56}

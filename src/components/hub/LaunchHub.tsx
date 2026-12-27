@@ -103,13 +103,24 @@ export function LaunchHub() {
     <div className="min-h-screen bg-[#FAF9F6] text-[#1C1917]">
       <InterfaceSwitcher theme="light" />
 
+      {/* Explicit Demo Tenant Banner */}
+      <div className="border-b border-amber-200 bg-amber-50/90 px-4 py-2.5 text-center text-xs font-medium text-amber-950">
+        <span className="mr-2 inline-flex items-center rounded-full bg-amber-200/80 px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase">
+          Live Sample Restaurant
+        </span>
+        You are exploring <strong>Kesar &amp; Ember</strong>, a sample demo workspace powered by HEARTOS.{" "}
+        <Link href="/onboarding" className="font-bold text-[#A94724] underline underline-offset-2 hover:text-[#1C1917]">
+          Create your own restaurant workspace →
+        </Link>
+      </div>
+
       {/* Editorial Hero Section */}
       <section className="relative overflow-hidden border-b border-stone-200/80">
         <div className="mx-auto grid max-w-[1440px] gap-10 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-10 lg:py-16">
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#C85A32]/25 bg-[#C85A32]/8 px-3.5 py-1.5 text-xs font-semibold text-[#A94724]">
               <Radio className="h-3.5 w-3.5 animate-pulse" />
-              Connected Restaurant Operating System • Real-Time Sync
+              Interactive Sample Workspace • Powered by HEARTOS
             </div>
 
             <div className="mt-5">
@@ -213,7 +224,7 @@ export function LaunchHub() {
 
               <div className="p-5 sm:p-6">
                 <div className="flex flex-col items-center gap-5 sm:flex-row">
-                  <div className="shrink-0 rounded-2xl border-2 border-[#C85A32]/20 bg-[#FAF9F6] p-3 shadow-inner">
+                  <div className="qr-plate shrink-0 rounded-2xl border-2 border-[#C85A32]/20 bg-[#FAF9F6] p-3 shadow-inner">
                     <QRCodeSVG
                       value={qrUrl}
                       size={124}

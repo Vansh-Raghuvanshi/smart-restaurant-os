@@ -1,5 +1,5 @@
-import { LaunchHub } from "@/components/hub/LaunchHub";
+import { SaasHomepage } from "@/components/marketing/SaasHomepage";
 
 export default function HomePage() {
-  return <LaunchHub />;
+  return <SaasHomepage />;
 }

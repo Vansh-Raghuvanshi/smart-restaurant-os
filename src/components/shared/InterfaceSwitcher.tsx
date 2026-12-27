@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  ArrowLeft,
   ChefHat,
   LayoutDashboard,
   Layers,
@@ -12,10 +13,11 @@ import {
   Tablet,
 } from "lucide-react";
 import { useRestaurant } from "@/context/RestaurantContext";
+import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
-  { href: "/", label: "QR Hub", icon: QrCode, match: (p: string) => p === "/" },
+  { href: "/live-demo", label: "Demo Hub", icon: QrCode, match: (p: string) => p.startsWith("/live-demo") },
   {
     href: "/guest/T4",
     label: "Guest App",
@@ -85,24 +87,29 @@ export function InterfaceSwitcher({
         )}
       >
         <div className="flex shrink-0 items-center gap-2">
-          <span className="inline-flex h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
-          <span
+          <Link
+            href="/"
             className={cn(
-              "text-[11px] font-bold tracking-[0.14em] uppercase",
-              isDark ? "text-stone-300" : "text-stone-600"
-            )}
-          >
-            HearthOS
-          </span>
-          <span
-            className={cn(
-              "hidden rounded-full px-2 py-0.5 text-[10px] font-semibold md:inline-flex",
+              "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold tracking-[0.08em] uppercase transition",
               isDark
-                ? "bg-white/6 text-stone-400"
-                : "bg-stone-200/70 text-stone-600"
+                ? "text-stone-300 hover:bg-white/10 hover:text-white"
+                : "text-stone-700 hover:bg-stone-200/70"
+            )}
+            title="Back to HEARTOS SaaS homepage"
+          >
+            <ArrowLeft className="h-3 w-3" />
+            HEART<span className="text-[#C85A32]">OS</span>
+          </Link>
+          <span
+            className={cn(
+              "hidden items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold md:inline-flex",
+              isDark
+                ? "bg-amber-500/15 text-amber-300"
+                : "bg-amber-100 text-amber-900"
             )}
           >
-            Live Sync
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+            Demo Sandbox
           </span>
         </div>
 
@@ -153,20 +160,23 @@ export function InterfaceSwitcher({
           })}
         </nav>
 
-        <button
-          type="button"
-          onClick={resetDemoState}
-          title="Reset demo state"
-          className={cn(
-            "hidden shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium transition sm:inline-flex",
-            isDark
-              ? "text-stone-400 hover:bg-white/8 hover:text-white"
-              : "text-stone-500 hover:bg-stone-200/70 hover:text-stone-900"
-          )}
-        >
-          <RotateCcw className="h-3 w-3" />
-          <span className="hidden lg:inline">Reset</span>
-        </button>
+        <div className="flex shrink-0 items-center gap-2">
+          <ThemeToggle compact forceDarkSurface={isDark} />
+          <button
+            type="button"
+            onClick={resetDemoState}
+            title="Reset sample restaurant state"
+            className={cn(
+              "hidden shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium transition sm:inline-flex",
+              isDark
+                ? "text-stone-400 hover:bg-white/8 hover:text-white"
+                : "text-stone-500 hover:bg-stone-200/70 hover:text-stone-900"
+            )}
+          >
+            <RotateCcw className="h-3 w-3" />
+            <span className="hidden lg:inline">Reset</span>
+          </button>
+        </div>
       </div>
     </div>
   );
