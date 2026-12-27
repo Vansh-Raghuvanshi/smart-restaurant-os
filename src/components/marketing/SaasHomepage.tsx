@@ -19,6 +19,7 @@ import {
   Utensils,
 } from "lucide-react";
 import { HeartOsLogo } from "@/components/shared/HeartOsLogo";
+import { AmbientBackdrop } from "@/components/shared/AmbientBackdrop";
 import { SaasNavbar } from "@/components/marketing/SaasNavbar";
 import { HeroCollage } from "@/components/marketing/HeroCollage";
 import { cn } from "@/lib/utils";
@@ -224,11 +225,12 @@ export function SaasHomepage() {
 
       {/* 1. SERENE, EDITORIAL HERO — warm cream-to-ivory sunlight atmosphere */}
       <section className="warm-hero-surface relative overflow-hidden">
+        <AmbientBackdrop variant="hero" />
         <div
           aria-hidden="true"
           className="hero-ambient-orb-1 pointer-events-none absolute -top-24 left-1/4 h-[380px] w-[520px] rounded-full opacity-75 blur-[95px]"
         />
-        <div className="relative mx-auto grid max-w-[1200px] items-center gap-12 px-5 py-16 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-24">
+        <div className="relative z-10 mx-auto grid max-w-[1200px] items-center gap-12 px-5 py-16 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-24">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -265,10 +267,11 @@ export function SaasHomepage() {
       </section>
 
       {/* 2. PRODUCT — FOUR CONNECTED EXPERIENCES */}
-      <section id="product" className="warm-section-ivory border-t border-stone-200/70">
+      <section id="product" className="warm-section-ivory relative overflow-hidden border-t border-stone-200/70">
+        <AmbientBackdrop variant="product" />
         <motion.div
           {...reveal}
-          className="mx-auto max-w-[1200px] px-5 py-24 sm:px-6 lg:px-8 lg:py-32"
+          className="relative z-10 mx-auto max-w-[1200px] px-5 py-24 sm:px-6 lg:px-8 lg:py-32"
         >
           <div className="flex flex-col justify-between gap-6 border-b border-stone-200/80 pb-6 md:flex-row md:items-end">
             <div className="max-w-lg">
@@ -349,10 +352,11 @@ export function SaasHomepage() {
       </section>
 
       {/* 3. FEATURES — OPEN 3x2 GRID */}
-      <section id="features" className="warm-section-cream border-t border-stone-200/70">
+      <section id="features" className="warm-section-cream relative overflow-hidden border-t border-stone-200/70">
+        <AmbientBackdrop variant="features" />
         <motion.div
           {...reveal}
-          className="mx-auto max-w-[1200px] px-5 py-24 sm:px-6 lg:px-8 lg:py-32"
+          className="relative z-10 mx-auto max-w-[1200px] px-5 py-24 sm:px-6 lg:px-8 lg:py-32"
         >
           <div className="max-w-lg">
             <p className="text-xs font-semibold tracking-[0.14em] text-[#C85A32] uppercase">
@@ -469,10 +473,11 @@ export function SaasHomepage() {
       </section>
 
       {/* 6. PLANS */}
-      <section id="pricing" className="warm-section-ivory border-t border-stone-200/70">
+      <section id="pricing" className="warm-section-ivory relative overflow-hidden border-t border-stone-200/70">
+        <AmbientBackdrop variant="pricing" />
         <motion.div
           {...reveal}
-          className="mx-auto max-w-[1200px] px-5 py-24 sm:px-6 lg:px-8 lg:py-32"
+          className="relative z-10 mx-auto max-w-[1200px] px-5 py-24 sm:px-6 lg:px-8 lg:py-32"
         >
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
@@ -684,8 +689,9 @@ export function SaasHomepage() {
       </section>
 
       {/* 10. FOOTER */}
-      <footer className="warm-section-ivory border-t border-stone-200/80">
-        <div className="mx-auto grid max-w-[1200px] gap-10 px-5 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+      <footer className="warm-section-ivory relative overflow-hidden border-t border-stone-200/80">
+        <AmbientBackdrop variant="footer" />
+        <div className="relative z-10 mx-auto grid max-w-[1200px] gap-10 px-5 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
           <div>
             <HeartOsLogo size="sm" />
             <p className="mt-3 max-w-xs text-xs leading-relaxed text-stone-500">

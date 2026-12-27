@@ -24,6 +24,20 @@
   --accent-hover: #A94724;
   --accent-soft: rgba(200, 90, 50, 0.1);
   --shadow-card: 0 10px 30px -20px rgba(36, 33, 30, 0.16), 0 1px 2px rgba(36, 33, 30, 0.04);
+  /* Subtle Ambient Backdrop Tokens — DAY MODE (clearly visible, refined luxury warmth) */
+  --amb-orb-1: rgba(208, 180, 146, 0.48);
+  --amb-orb-2: rgba(200, 90, 50, 0.19);
+  --amb-orb-3: rgba(218, 198, 172, 0.52);
+  --amb-dot: rgba(138, 112, 86, 0.62);
+  --amb-dot-warm: rgba(200, 90, 50, 0.64);
+  --amb-dot-soft: rgba(164, 134, 102, 0.58);
+  --amb-dot-glow: rgba(200, 90, 50, 0.28);
+  --amb-ring: rgba(154, 126, 98, 0.28);
+  --amb-ring-accent: rgba(200, 90, 50, 0.26);
+  --amb-line: rgba(150, 122, 94, 0.36);
+  --amb-line-accent: rgba(200, 90, 50, 0.26);
+  --amb-line-soft: rgba(164, 136, 108, 0.28);
+  --amb-sparkle: rgba(196, 86, 46, 0.68);
 }
 
 html[data-theme="dark"] {
@@ -44,6 +58,21 @@ html[data-theme="dark"] {
   --accent-hover: #E07A55;
   --accent-soft: rgba(214, 107, 68, 0.16);
   --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.35);
+
+  /* Subtle Ambient Backdrop Tokens — NIGHT MODE (rich warm amber, copper & champagne) */
+  --amb-orb-1: rgba(74, 58, 46, 0.46);
+  --amb-orb-2: rgba(218, 108, 62, 0.24);
+  --amb-orb-3: rgba(224, 156, 62, 0.17);
+  --amb-dot: rgba(245, 240, 232, 0.62);
+  --amb-dot-warm: rgba(236, 128, 82, 0.78);
+  --amb-dot-soft: rgba(245, 206, 144, 0.58);
+  --amb-dot-glow: rgba(232, 124, 72, 0.55);
+  --amb-ring: rgba(245, 240, 232, 0.18);
+  --amb-ring-accent: rgba(232, 128, 82, 0.28);
+  --amb-line: rgba(243, 236, 224, 0.22);
+  --amb-line-accent: rgba(228, 124, 78, 0.26);
+  --amb-line-soft: rgba(245, 206, 144, 0.18);
+  --amb-sparkle: rgba(252, 224, 168, 0.82);
 }
 
 @theme inline {
@@ -355,8 +384,19 @@ html[data-theme="dark"] .bg-\[\#FAF9F6\]\/90,
 html[data-theme="dark"] .bg-\[\#FAF9F6\]\/85,
 html[data-theme="dark"] .bg-\[\#FAF9F6\]\/80,
 html[data-theme="dark"] .bg-\[\#FAF9F6\]\/70,
-html[data-theme="dark"] .bg-\[\#FAF9F6\]\/50 {
+html[data-theme="dark"] .bg-\[\#FAF9F6\]\/50,
+html[data-theme="dark"] .bg-\[\#F5F1E9\] {
   background-color: var(--bg-page) !important;
+}
+
+html[data-theme="dark"] .bg-\[\#FBF9F5\],
+html[data-theme="dark"] .bg-\[\#FBF9F5\]\/70,
+html[data-theme="dark"] .bg-\[\#F0E9DF\] {
+  background-color: var(--bg-surface) !important;
+}
+
+html[data-theme="dark"] .hover\:bg-\[\#FBF9F5\]:hover {
+  background-color: var(--bg-surface-elevated) !important;
 }
 
 html[data-theme="dark"] header.bg-\[\#FAF9F6\]\/90,
@@ -418,6 +458,7 @@ html[data-theme="dark"] .bg-\[\#191C20\] .bg-white\/5 {
 
 /* Soft readable typography */
 html[data-theme="dark"] .text-\[\#1C1917\],
+html[data-theme="dark"] .text-\[\#24211E\],
 html[data-theme="dark"] .text-stone-900,
 html[data-theme="dark"] .text-stone-800 {
   color: var(--text-primary) !important;
@@ -446,6 +487,8 @@ html[data-theme="dark"] .border-stone-200\/90,
 html[data-theme="dark"] .border-stone-200\/80,
 html[data-theme="dark"] .border-stone-200\/70,
 html[data-theme="dark"] .border-stone-300\/80,
+html[data-theme="dark"] .border-\[\#E7DED2\],
+html[data-theme="dark"] .border-\[\#E7DED2\]\/80,
 html[data-theme="dark"] .divide-stone-100 > :not([hidden]) ~ :not([hidden]),
 html[data-theme="dark"] .divide-stone-200 > :not([hidden]) ~ :not([hidden]),
 html[data-theme="dark"] .divide-stone-200\/80 > :not([hidden]) ~ :not([hidden]) {
@@ -658,6 +701,147 @@ html[data-theme="dark"] .recharts-text {
   animation: heroFloatPill 6s ease-in-out infinite;
 }
 
+/* =========================================================================
+   SUBTLE AMBIENT FLOATING BACKGROUND ELEMENTS (Pure CSS, Zero JS Loops)
+   ========================================================================= */
+
+@keyframes ambOrbDriftA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(24px, -18px, 0) scale(1.06); }
+}
+
+@keyframes ambOrbDriftB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-20px, 22px, 0) scale(0.95); }
+}
+
+@keyframes ambOrbDriftC {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(16px, 18px, 0) scale(1.04); }
+}
+
+@keyframes ambFloat1 {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.45; }
+  50% { transform: translate3d(12px, -16px, 0); opacity: 0.92; }
+}
+
+@keyframes ambFloat2 {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.38; }
+  50% { transform: translate3d(-14px, -12px, 0); opacity: 0.86; }
+}
+
+@keyframes ambFloat3 {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.48; }
+  50% { transform: translate3d(10px, 15px, 0); opacity: 0.9; }
+}
+
+@keyframes ambFloat4 {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.35; }
+  50% { transform: translate3d(-11px, 13px, 0); opacity: 0.82; }
+}
+
+@keyframes ambSparkle {
+  0%, 100% { opacity: 0.22; transform: scale(0.72) rotate(0deg); }
+  45% { opacity: 0.88; transform: scale(1.18) rotate(14deg); }
+  75% { opacity: 0.32; transform: scale(0.86) rotate(0deg); }
+}
+
+@keyframes ambCurveBreath {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
+@keyframes ambRingFloatA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(8px, -12px, 0) scale(1.05); }
+}
+
+@keyframes ambRingFloatB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-10px, 10px, 0) scale(0.96); }
+}
+
+.amb-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(56px);
+  will-change: transform;
+}
+
+.amb-ring {
+  position: absolute;
+  border-radius: 999px;
+  border: 1.25px solid var(--amb-ring);
+  will-change: transform;
+}
+
+.amb-ring-a {
+  animation: ambRingFloatA 16s ease-in-out infinite;
+}
+
+.amb-ring-b {
+  border-color: var(--amb-ring-accent);
+  animation: ambRingFloatB 20s ease-in-out -4s infinite;
+}
+
+.amb-ring-c {
+  border-style: dashed;
+  animation: ambRingFloatA 22s ease-in-out -9s infinite;
+}
+
+.amb-orb-a {
+  background: radial-gradient(circle, var(--amb-orb-1) 0%, transparent 72%);
+  animation: ambOrbDriftA 22s ease-in-out infinite;
+}
+
+.amb-orb-b {
+  background: radial-gradient(circle, var(--amb-orb-2) 0%, transparent 72%);
+  animation: ambOrbDriftB 27s ease-in-out -6s infinite;
+}
+
+.amb-orb-c {
+  background: radial-gradient(circle, var(--amb-orb-3) 0%, transparent 72%);
+  animation: ambOrbDriftC 24s ease-in-out -11s infinite;
+}
+
+.amb-dot {
+  position: absolute;
+  border-radius: 999px;
+  background-color: var(--amb-dot);
+  box-shadow: 0 0 14px 2px var(--amb-dot-glow);
+  will-change: transform, opacity;
+}
+
+.amb-dot-warm {
+  background-color: var(--amb-dot-warm);
+}
+
+.amb-dot-soft {
+  background-color: var(--amb-dot-soft);
+}
+
+.amb-drift-1 { animation: ambFloat1 11s ease-in-out -2s infinite; }
+.amb-drift-2 { animation: ambFloat2 14s ease-in-out -5s infinite; }
+.amb-drift-3 { animation: ambFloat3 12.5s ease-in-out -8s infinite; }
+.amb-drift-4 { animation: ambFloat4 16s ease-in-out -3s infinite; }
+
+.amb-curve {
+  animation: ambCurveBreath 14s ease-in-out infinite;
+}
+
+.amb-sparkle {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background-color: var(--amb-sparkle);
+  clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
+  will-change: transform, opacity;
+}
+
+.amb-spark-1 { animation: ambSparkle 8.5s ease-in-out -1s infinite; }
+.amb-spark-2 { animation: ambSparkle 11.5s ease-in-out -4.5s infinite; }
+.amb-spark-3 { width: 11px; height: 11px; animation: ambSparkle 10s ease-in-out -7s infinite; }
+
 /* Accessibility: honor reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   .theme-wash,
@@ -666,7 +850,12 @@ html[data-theme="dark"] .recharts-text {
   .twinkle-star-3,
   .hero-float-slow,
   .hero-float-reverse,
-  .hero-float-pill {
+  .hero-float-pill,
+  .amb-orb,
+  .amb-ring,
+  .amb-dot,
+  .amb-curve,
+  .amb-sparkle {
     animation: none !important;
   }
   html.theme-transitioning,
