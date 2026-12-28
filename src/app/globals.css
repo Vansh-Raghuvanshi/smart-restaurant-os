@@ -378,20 +378,20 @@ html.theme-transitioning td {
    without duplicating component trees.
    ========================================================================= */
 
-html[data-theme="dark"] .bg-\[\#FAF9F6\],
-html[data-theme="dark"] .bg-\[\#FAF9F6\]\/95,
-html[data-theme="dark"] .bg-\[\#FAF9F6\]\/90,
-html[data-theme="dark"] .bg-\[\#FAF9F6\]\/85,
-html[data-theme="dark"] .bg-\[\#FAF9F6\]\/80,
-html[data-theme="dark"] .bg-\[\#FAF9F6\]\/70,
-html[data-theme="dark"] .bg-\[\#FAF9F6\]\/50,
-html[data-theme="dark"] .bg-\[\#F5F1E9\] {
+html[data-theme="dark"] .bg-\[\#FAF9F6\]:not([class*="dark:bg-"]),
+html[data-theme="dark"] .bg-\[\#FAF9F6\]\/95:not([class*="dark:bg-"]),
+html[data-theme="dark"] .bg-\[\#FAF9F6\]\/90:not([class*="dark:bg-"]),
+html[data-theme="dark"] .bg-\[\#FAF9F6\]\/85:not([class*="dark:bg-"]),
+html[data-theme="dark"] .bg-\[\#FAF9F6\]\/80:not([class*="dark:bg-"]),
+html[data-theme="dark"] .bg-\[\#FAF9F6\]\/70:not([class*="dark:bg-"]),
+html[data-theme="dark"] .bg-\[\#FAF9F6\]\/50:not([class*="dark:bg-"]),
+html[data-theme="dark"] .bg-\[\#F5F1E9\]:not([class*="dark:bg-"]) {
   background-color: var(--bg-page) !important;
 }
 
-html[data-theme="dark"] .bg-\[\#FBF9F5\],
-html[data-theme="dark"] .bg-\[\#FBF9F5\]\/70,
-html[data-theme="dark"] .bg-\[\#F0E9DF\] {
+html[data-theme="dark"] .bg-\[\#FBF9F5\]:not([class*="dark:bg-"]),
+html[data-theme="dark"] .bg-\[\#FBF9F5\]\/70:not([class*="dark:bg-"]),
+html[data-theme="dark"] .bg-\[\#F0E9DF\]:not([class*="dark:bg-"]) {
   background-color: var(--bg-surface) !important;
 }
 

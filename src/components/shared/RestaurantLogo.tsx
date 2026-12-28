@@ -3,14 +3,14 @@
 import { cn } from "@/lib/utils";
 
 interface RestaurantLogoProps {
-  variant?: "light" | "dark";
+  variant?: "light" | "dark" | "adaptive";
   size?: "sm" | "md" | "lg";
   showTagline?: boolean;
   className?: string;
 }
 
 export function RestaurantLogo({
-  variant = "dark",
+  variant = "adaptive",
   size = "md",
   showTagline = false,
   className,
@@ -52,7 +52,11 @@ export function RestaurantLogo({
           className={cn(
             "font-serif font-semibold tracking-tight",
             textSize,
-            variant === "light" ? "text-white" : "text-[#1C1917]"
+            variant === "light"
+              ? "text-white"
+              : variant === "dark"
+              ? "text-[#24211E] dark:text-[#F3F1ED]"
+              : "text-[#24211E] dark:text-[#F3F1ED]"
           )}
         >
           Kesar <span className="text-[#C85A32]">&amp;</span> Ember
@@ -61,7 +65,9 @@ export function RestaurantLogo({
           <div
             className={cn(
               "text-[11px] font-medium tracking-wide uppercase",
-              variant === "light" ? "text-stone-400" : "text-stone-500"
+              variant === "light"
+                ? "text-stone-400"
+                : "text-stone-500 dark:text-stone-400"
             )}
           >
             Modern Indian Kitchen &amp; Bar

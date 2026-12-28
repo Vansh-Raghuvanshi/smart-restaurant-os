@@ -140,7 +140,7 @@ export function ManagerDashboard() {
 
   return (
     <div className="min-h-screen bg-[#F5F5F4] text-stone-900">
-      <InterfaceSwitcher theme="light" />
+      <InterfaceSwitcher />
 
       <div className="mx-auto flex max-w-[1600px] flex-col lg:flex-row">
         {/* Desktop Executive Sidebar */}

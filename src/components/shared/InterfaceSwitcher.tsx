@@ -50,10 +50,15 @@ const NAV_ITEMS = [
   },
 ];
 
+/**
+ * Global Demo Interface Switcher.
+ * Always follows the centralized ThemeContext (via Tailwind dark: variant + CSS tokens)
+ * so Light/Dark mode stays 100% consistent across every operational screen.
+ */
 export function InterfaceSwitcher({
-  theme = "dark",
   compact = false,
 }: {
+  /** @deprecated Theme is now controlled globally by ThemeContext. */
   theme?: "light" | "dark";
   compact?: boolean;
 }) {
@@ -68,17 +73,8 @@ export function InterfaceSwitcher({
       o.items.some((i) => i.status !== "Ready")
   ).length;
 
-  const isDark = theme === "dark";
-
   return (
-    <div
-      className={cn(
-        "sticky top-0 z-50 w-full border-b backdrop-blur-xl transition-colors",
-        isDark
-          ? "border-white/8 bg-[#0C0E10]/90 text-stone-200"
-          : "border-stone-200/80 bg-[#FAF9F6]/90 text-stone-800"
-      )}
-    >
+    <div className="sticky top-0 z-50 w-full border-b border-[#E7DED2] bg-[#F5F1E9]/92 text-[#24211E] backdrop-blur-xl dark:border-white/10 dark:bg-[#0D0F12]/92 dark:text-stone-200">
       <div
         className={cn(
           "mx-auto flex items-center justify-between gap-2 px-3 sm:px-5",
@@ -89,25 +85,13 @@ export function InterfaceSwitcher({
         <div className="flex shrink-0 items-center gap-2">
           <Link
             href="/"
-            className={cn(
-              "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold tracking-[0.08em] uppercase transition",
-              isDark
-                ? "text-stone-300 hover:bg-white/10 hover:text-white"
-                : "text-stone-700 hover:bg-stone-200/70"
-            )}
-            title="Back to HEARTOS SaaS homepage"
+            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold tracking-[0.08em] text-[#24211E] uppercase transition hover:bg-[#EAE2D6] dark:text-stone-200 dark:hover:bg-white/10 dark:hover:text-white"
+            title="Back to HEARTOS homepage"
           >
             <ArrowLeft className="h-3 w-3" />
             HEART<span className="text-[#C85A32]">OS</span>
           </Link>
-          <span
-            className={cn(
-              "hidden items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold md:inline-flex",
-              isDark
-                ? "bg-amber-500/15 text-amber-300"
-                : "bg-amber-100 text-amber-900"
-            )}
-          >
+          <span className="hidden items-center gap-1.5 rounded-full bg-amber-100/90 px-2 py-0.5 text-[10px] font-semibold text-amber-900 md:inline-flex dark:bg-amber-500/15 dark:text-amber-300">
             <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
             Demo Sandbox
           </span>
@@ -131,12 +115,8 @@ export function InterfaceSwitcher({
                 className={cn(
                   "relative inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-all sm:px-3",
                   active
-                    ? isDark
-                      ? "bg-[#C85A32] text-white shadow-sm"
-                      : "bg-[#1C1917] text-white shadow-sm"
-                    : isDark
-                    ? "text-stone-400 hover:bg-white/8 hover:text-white"
-                    : "text-stone-600 hover:bg-stone-200/70 hover:text-stone-900"
+                    ? "bg-[#C85A32] text-white shadow-sm"
+                    : "text-[#524B44] hover:bg-[#EAE2D6] hover:text-[#24211E] dark:text-stone-400 dark:hover:bg-white/10 dark:hover:text-white"
                 )}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -161,17 +141,12 @@ export function InterfaceSwitcher({
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <ThemeToggle compact forceDarkSurface={isDark} />
+          <ThemeToggle compact />
           <button
             type="button"
             onClick={resetDemoState}
             title="Reset sample restaurant state"
-            className={cn(
-              "hidden shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium transition sm:inline-flex",
-              isDark
-                ? "text-stone-400 hover:bg-white/8 hover:text-white"
-                : "text-stone-500 hover:bg-stone-200/70 hover:text-stone-900"
-            )}
+            className="hidden shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium text-[#524B44] transition hover:bg-[#EAE2D6] hover:text-[#24211E] sm:inline-flex dark:text-stone-400 dark:hover:bg-white/10 dark:hover:text-white"
           >
             <RotateCcw className="h-3 w-3" />
             <span className="hidden lg:inline">Reset</span>

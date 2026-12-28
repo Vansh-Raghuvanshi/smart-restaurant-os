@@ -73,7 +73,7 @@ export function GuestApp({
         embedded && "min-h-0 h-full overflow-y-auto"
       )}
     >
-      {!embedded && <InterfaceSwitcher theme="light" compact />}
+      {!embedded && <InterfaceSwitcher compact />}
 
       {/* Mobile-First Restaurant Header */}
       <header

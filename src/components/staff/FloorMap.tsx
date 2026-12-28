@@ -76,7 +76,7 @@ export function FloorMap({ compact = false }: { compact?: boolean }) {
                 "rounded-full px-3 py-1 text-xs font-semibold transition",
                 zoneFilter === z
                   ? "bg-[#C85A32] text-white"
-                  : "bg-white/6 text-stone-400 hover:bg-white/12 hover:text-white"
+                  : "bg-[#EAE2D6] text-[#524B44] hover:bg-[#E1D7C8] hover:text-[#24211E] dark:bg-white/6 dark:text-stone-400 dark:hover:bg-white/12 dark:hover:text-white"
               )}
             >
               {z}
@@ -84,7 +84,7 @@ export function FloorMap({ compact = false }: { compact?: boolean }) {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 text-[11px] text-stone-400">
+        <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#786F66] dark:text-stone-400">
           {ALL_STATUSES.map((st) => {
             const meta = getTableStatusMeta(st);
             return (
@@ -101,16 +101,16 @@ export function FloorMap({ compact = false }: { compact?: boolean }) {
       <div className="grid gap-4 lg:grid-cols-12">
         <div
           className={cn(
-            "relative overflow-hidden rounded-3xl border border-white/10 bg-[#0D0F12] p-4 sm:p-5",
+            "relative overflow-hidden rounded-3xl border border-[#E7DED2] bg-[#F0E9DF] p-4 sm:p-5 dark:border-white/10 dark:bg-[#0D0F12]",
             selectedTable && !compact ? "lg:col-span-8" : "lg:col-span-12"
           )}
         >
           {/* Subtle floor plan blueprint grid */}
           <div
-            className="pointer-events-none absolute inset-0 opacity-[0.06]"
+            className="pointer-events-none absolute inset-0 opacity-[0.45] dark:opacity-[0.06]"
             style={{
               backgroundImage:
-                "linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)",
+                "linear-gradient(to right, rgba(154,126,98,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(154,126,98,0.16) 1px, transparent 1px)",
               backgroundSize: "36px 36px",
             }}
           />
@@ -145,20 +145,21 @@ export function FloorMap({ compact = false }: { compact?: boolean }) {
                   type="button"
                   onClick={() => setSelectedTableId(table.id)}
                   className={cn(
-                    "group relative flex flex-col justify-between rounded-2xl border p-3.5 text-left transition-all",
-                    meta.bgDark,
-                    meta.borderDark,
+                    "group relative flex flex-col justify-between rounded-2xl border p-3.5 text-left shadow-sm transition-all",
+                    meta.bgAdaptive,
+                    meta.borderAdaptive,
                     table.status === "Help Needed" && "animate-pulse-ring",
                     table.status === "Bill Requested" && "animate-pulse-amber",
-                    isSelected && "ring-2 ring-[#C85A32] ring-offset-2 ring-offset-[#0D0F12]"
+                    isSelected &&
+                      "ring-2 ring-[#C85A32] ring-offset-2 ring-offset-[#F0E9DF] dark:ring-offset-[#0D0F12]"
                   )}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="font-serif text-xl font-semibold text-white">
+                      <span className="font-serif text-xl font-semibold text-[#24211E] dark:text-white">
                         {table.number}
                       </span>
-                      <p className="text-[11px] font-medium text-stone-400">
+                      <p className="text-[11px] font-medium text-[#786F66] dark:text-stone-400">
                         {table.zone}
                       </p>
                     </div>
@@ -166,7 +167,7 @@ export function FloorMap({ compact = false }: { compact?: boolean }) {
                       <span
                         className={cn(
                           "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold",
-                          meta.chipDark
+                          meta.chipAdaptive
                         )}
                       >
                         <span className={cn("h-1.5 w-1.5 rounded-full", meta.dot)} />
@@ -187,25 +188,27 @@ export function FloorMap({ compact = false }: { compact?: boolean }) {
                         key={i}
                         className={cn(
                           "h-2.5 flex-1 rounded-full transition",
-                          i < table.currentGuests ? "bg-[#C85A32]" : "bg-white/10"
+                          i < table.currentGuests
+                            ? "bg-[#C85A32]"
+                            : "bg-[#E2D9CC] dark:bg-white/10"
                         )}
                       />
                     ))}
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 border-t border-white/8 pt-2.5 text-[11px]">
-                    <div className="flex items-center gap-1.5 min-w-0">
+                  <div className="flex items-center justify-between gap-2 border-t border-[#E7DED2] pt-2.5 text-[11px] dark:border-white/8">
+                    <div className="flex min-w-0 items-center gap-1.5">
                       <span
                         className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[9px] font-bold text-white"
                         style={{ backgroundColor: waiter?.color ?? "#64748B" }}
                       >
                         {waiter?.initials ?? "ST"}
                       </span>
-                      <span className="truncate text-stone-300">
+                      <span className="truncate text-[#524B44] dark:text-stone-300">
                         {waiter?.name.split(" ")[0] ?? "Staff"}
                       </span>
                     </div>
-                    <span className="shrink-0 font-mono font-bold tabular-nums text-stone-200">
+                    <span className="shrink-0 font-mono font-bold tabular-nums text-[#24211E] dark:text-stone-200">
                       {tableBill > 0
                         ? formatCurrency(tableBill)
                         : `${table.capacity} seats`}
@@ -213,7 +216,7 @@ export function FloorMap({ compact = false }: { compact?: boolean }) {
                   </div>
 
                   {hydrated && table.seatedAt && (
-                    <div className="mt-1.5 flex items-center gap-1 text-[10px] text-stone-500 tabular-nums">
+                    <div className="mt-1.5 flex items-center gap-1 text-[10px] text-[#786F66] tabular-nums dark:text-stone-500">
                       <Clock className="h-3 w-3" />
                       Seated {formatElapsedMinutes(table.seatedAt, now)}
                     </div>
@@ -226,10 +229,10 @@ export function FloorMap({ compact = false }: { compact?: boolean }) {
 
         {/* Selected Table Inspector Panel */}
         {selectedTable && !compact && (
-          <div className="flex flex-col rounded-3xl border border-white/10 bg-[#191C20] p-5 text-white lg:col-span-4">
+          <div className="flex flex-col rounded-3xl border border-[#E7DED2] bg-[#FBF9F5] p-5 text-[#24211E] shadow-sm lg:col-span-4 dark:border-white/10 dark:bg-[#191C20] dark:text-white">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-[11px] font-bold tracking-wider text-stone-400 uppercase">
+                <p className="text-[11px] font-bold tracking-wider text-[#786F66] uppercase dark:text-stone-400">
                   {selectedTable.zone} • {selectedTable.capacity} Seats
                 </p>
                 <h3 className="font-serif text-2xl font-semibold">
@@ -239,18 +242,18 @@ export function FloorMap({ compact = false }: { compact?: boolean }) {
               <button
                 type="button"
                 onClick={() => setSelectedTableId(null)}
-                className="rounded-xl p-2 text-stone-400 hover:bg-white/10 hover:text-white"
+                className="rounded-xl p-2 text-[#786F66] hover:bg-[#EAE2D6] hover:text-[#24211E] dark:text-stone-400 dark:hover:bg-white/10 dark:hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="mt-4 flex items-center justify-between rounded-2xl border border-white/8 bg-[#111315] px-3.5 py-2.5 text-xs">
-              <span className="flex items-center gap-1.5 text-stone-400">
+            <div className="mt-4 flex items-center justify-between rounded-2xl border border-[#E7DED2] bg-[#F3EDE3] px-3.5 py-2.5 text-xs dark:border-white/8 dark:bg-[#111315]">
+              <span className="flex items-center gap-1.5 text-[#786F66] dark:text-stone-400">
                 <Users className="h-3.5 w-3.5" />
                 Active diners
               </span>
-              <span className="font-semibold text-white">
+              <span className="font-semibold text-[#24211E] dark:text-white">
                 {selectedTable.currentGuests > 0
                   ? `${selectedTable.currentGuests} (${selectedTable.diners.join(", ")})`
                   : "Empty"}
@@ -259,7 +262,7 @@ export function FloorMap({ compact = false }: { compact?: boolean }) {
 
             {/* Table Status Switcher */}
             <div className="mt-4">
-              <p className="text-[11px] font-bold tracking-wider text-stone-400 uppercase">
+              <p className="text-[11px] font-bold tracking-wider text-[#786F66] uppercase dark:text-stone-400">
                 Update Live Status
               </p>
               <div className="mt-2 grid grid-cols-2 gap-2">
@@ -274,8 +277,8 @@ export function FloorMap({ compact = false }: { compact?: boolean }) {
                       className={cn(
                         "flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition",
                         active
-                          ? meta.chipDark
-                          : "border-white/10 bg-[#111315] text-stone-400 hover:border-white/25 hover:text-white"
+                          ? meta.chipAdaptive
+                          : "border-[#E7DED2] bg-[#F3EDE3]/70 text-[#524B44] hover:border-[#C85A32]/40 hover:text-[#24211E] dark:border-white/10 dark:bg-[#111315] dark:text-stone-400 dark:hover:border-white/25 dark:hover:text-white"
                       )}
                     >
                       <span className={cn("h-2 w-2 rounded-full", meta.dot)} />
@@ -288,7 +291,7 @@ export function FloorMap({ compact = false }: { compact?: boolean }) {
 
             {/* Assigned Waiter */}
             <div className="mt-4">
-              <p className="flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-stone-400 uppercase">
+              <p className="flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#786F66] uppercase dark:text-stone-400">
                 <UserCheck className="h-3.5 w-3.5" />
                 Assigned Waiter
               </p>
@@ -303,8 +306,8 @@ export function FloorMap({ compact = false }: { compact?: boolean }) {
                       className={cn(
                         "flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left text-xs transition",
                         active
-                          ? "border-[#C85A32]/60 bg-[#C85A32]/15 text-white"
-                          : "border-white/8 bg-[#111315] text-stone-400 hover:text-white"
+                          ? "border-[#C85A32]/60 bg-[#C85A32]/12 text-[#24211E] dark:bg-[#C85A32]/15 dark:text-white"
+                          : "border-[#E7DED2] bg-[#F3EDE3]/60 text-[#524B44] hover:text-[#24211E] dark:border-white/8 dark:bg-[#111315] dark:text-stone-400 dark:hover:text-white"
                       )}
                     >
                       <span className="flex items-center gap-2">
@@ -324,30 +327,32 @@ export function FloorMap({ compact = false }: { compact?: boolean }) {
             </div>
 
             {/* Active Orders at Table */}
-            <div className="mt-4 flex-1 border-t border-white/10 pt-4">
-              <p className="text-[11px] font-bold tracking-wider text-stone-400 uppercase">
+            <div className="mt-4 flex-1 border-t border-[#E7DED2] pt-4 dark:border-white/10">
+              <p className="text-[11px] font-bold tracking-wider text-[#786F66] uppercase dark:text-stone-400">
                 Open Check ({selectedOrders.length})
               </p>
               {selectedOrders.length === 0 ? (
-                <p className="mt-2 text-xs text-stone-500">No open orders on this table.</p>
+                <p className="mt-2 text-xs text-[#786F66] dark:text-stone-500">
+                  No open orders on this table.
+                </p>
               ) : (
                 <div className="mt-2 space-y-2">
                   {selectedOrders.map((o) => (
                     <div
                       key={o.id}
-                      className="rounded-xl border border-white/8 bg-[#111315] p-3 text-xs"
+                      className="rounded-xl border border-[#E7DED2] bg-[#F3EDE3] p-3 text-xs dark:border-white/8 dark:bg-[#111315]"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-mono font-bold text-white">
+                        <span className="font-mono font-bold text-[#24211E] dark:text-white">
                           {o.orderNumber}
                         </span>
-                        <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-amber-300">
+                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-900 dark:bg-white/10 dark:text-amber-300">
                           {o.status}
                         </span>
                       </div>
-                      <p className="mt-1 text-stone-400">
+                      <p className="mt-1 text-[#524B44] dark:text-stone-400">
                         {o.items.length} dishes •{" "}
-                        <span className="font-semibold text-stone-200 tabular-nums">
+                        <span className="font-semibold text-[#24211E] tabular-nums dark:text-stone-200">
                           {formatCurrency(o.total)}
                         </span>
                       </p>
@@ -359,9 +364,9 @@ export function FloorMap({ compact = false }: { compact?: boolean }) {
 
             <Link
               href={`/guest/${selectedTable.id}`}
-              className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/10 py-2.5 text-xs font-bold text-white transition hover:bg-[#C85A32]"
+              className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#24211E] py-2.5 text-xs font-bold text-white transition hover:bg-[#C85A32] dark:bg-white/10 dark:hover:bg-[#C85A32]"
             >
-              Open Guest QR View ({selectedTable.number})
+              Open Guest Menu ({selectedTable.number})
               <ExternalLink className="h-3.5 w-3.5" />
             </Link>
           </div>
